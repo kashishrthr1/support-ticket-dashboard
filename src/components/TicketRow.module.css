@@ -1,0 +1,296 @@
+.row {
+  border-top: 1px solid var(--border-hairline);
+  padding: 16px 20px;
+  transition: background-color var(--transition-fast);
+}
+
+.row:first-child {
+  border-top: none;
+}
+
+.row:hover {
+  background-color: var(--surface-hover);
+}
+
+.rowSaving {
+  background-color: #fcfbf8;
+}
+
+.rowError {
+  background-color: #fffbfa;
+}
+
+.rowError:hover {
+  background-color: #fff8f6;
+}
+
+.mainGrid {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr) 148px 188px;
+  gap: 16px;
+  align-items: center;
+}
+
+.idCell {
+  display: flex;
+  align-items: center;
+}
+
+.ticketId {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-secondary);
+  background-color: var(--surface-subtle);
+  border: 1px solid var(--border-hairline);
+  border-radius: 4px;
+  padding: 3px 8px;
+}
+
+.titleCell {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.title {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--ink-primary);
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+
+.savingNote {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.spinner {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1.75px solid var(--border-strong);
+  border-top-color: var(--ink-primary);
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.statusCell {
+  display: flex;
+  align-items: center;
+}
+
+.controlCell {
+  display: flex;
+  align-items: center;
+}
+
+.selectWrap {
+  position: relative;
+  width: 100%;
+}
+
+.select {
+  width: 100%;
+  min-height: 40px;
+  padding: 6px 34px 6px 12px;
+  appearance: none;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background-color: var(--surface);
+  color: var(--ink-primary);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    border-color var(--transition-fast),
+    background-color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.select:hover:not(:disabled) {
+  border-color: var(--ink-primary);
+}
+
+.select:disabled {
+  opacity: 0.65;
+  cursor: wait;
+  background-color: var(--surface-subtle);
+}
+
+.selectChevron {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: var(--ink-secondary);
+}
+
+.alertBox {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--error-border);
+  background-color: var(--error-bg);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 16px;
+}
+
+.alertContent {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+  flex: 1 1 280px;
+}
+
+.alertIcon {
+  color: var(--error-accent);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.alertTitle {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--error-ink-strong);
+  line-height: 1.35;
+}
+
+.alertDetail {
+  margin-top: 2px;
+  font-size: 13px;
+  color: var(--error-ink);
+  line-height: 1.4;
+}
+
+.alertActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.retryButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--error-ink-strong);
+  background-color: var(--error-ink-strong);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background-color var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.retryButton:hover:not(:disabled) {
+  background-color: #651414;
+}
+
+.retryButton:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.retryButton:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.dismissButton {
+  min-height: 36px;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--error-border);
+  background-color: #ffffff;
+  color: var(--error-ink-strong);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.dismissButton:hover:not(:disabled) {
+  background-color: #fee2e2;
+  border-color: #fca5a5;
+}
+
+.mobileLabel {
+  display: none;
+}
+
+@media (max-width: 719px) {
+  .row {
+    padding: 16px;
+  }
+
+  .mainGrid {
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      'id status'
+      'title title'
+      'control control';
+    gap: 10px 12px;
+  }
+
+  .idCell {
+    grid-area: id;
+  }
+
+  .statusCell {
+    grid-area: status;
+    justify-content: flex-end;
+  }
+
+  .titleCell {
+    grid-area: title;
+  }
+
+  .controlCell {
+    grid-area: control;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+    margin-top: 2px;
+  }
+
+  .mobileLabel {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--ink-muted);
+  }
+
+  .select,
+  .retryButton,
+  .dismissButton {
+    min-height: 44px;
+  }
+}

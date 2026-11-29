@@ -1,0 +1,53 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border-hairline);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.open {
+  color: var(--status-open-ink);
+  background-color: var(--status-open-bg);
+  border-color: var(--status-open-border);
+}
+
+.open .dot {
+  background-color: var(--status-open-dot);
+}
+
+.progress {
+  color: var(--status-progress-ink);
+  background-color: var(--status-progress-bg);
+  border-color: var(--status-progress-border);
+}
+
+.progress .dot {
+  background-color: var(--status-progress-dot);
+}
+
+.resolved {
+  color: var(--status-resolved-ink);
+  background-color: var(--status-resolved-bg);
+  border-color: var(--status-resolved-border);
+}
+
+.resolved .dot {
+  background-color: var(--status-resolved-dot);
+}
